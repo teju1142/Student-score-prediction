@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Score Predictor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      padding: 30px;
+      width: 350px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #222;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎓 Student Score Predictor</h1>
+    <p>Enter study hours to predict your exam score:</p>
+
+    <input type="number" id="hours" placeholder="Enter study hours" min="0" step="0.1">
+    <br>
+    <button onclick="predictScore()">Predict Score</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function predictScore() {
+      // Get input value
+      let hours = parseFloat(document.getElementById('hours').value);
+
+      // Simple linear regression equation: Score = 5 + 9.5 * hours
+      if (isNaN(hours) || hours < 0) {
+        document.getElementById('result').innerText = "⚠️ Please enter a valid number of hours.";
+        return;
+      }
+
+      let predictedScore = 5 + 9.5 * hours;
+
+      // Limit score between 0 and 100
+      if (predictedScore > 100) predictedScore = 100;
+
+      document.getElementById('result').innerText = `📊 Predicted Score: ${predictedScore.toFixed(2)}%`;
+    }
+  </script>
+
+</body>
+</html>
